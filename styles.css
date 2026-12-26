@@ -1,11 +1,10 @@
 :root {
-  color-scheme: dark;
-  --background: #10131a;
-  --surface: #191e29;
-  --border: #343d4f;
-  --text: #f4f6fb;
-  --muted: #b7c0d0;
-  --accent: #a9d2ff;
+  color-scheme: light;
+  --background: #fff;
+  --border: #d9dfe8;
+  --text: #172034;
+  --muted: #465266;
+  --accent: #1752a0;
   font-family: system-ui, sans-serif;
   line-height: 1.55;
 }
@@ -34,20 +33,15 @@ h2 { font-size: 1.25rem; }
   padding: 1rem;
   border: 1px solid var(--border);
   border-radius: 1rem;
-  background: var(--surface);
 }
 .icon {
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: .9rem;
-  padding: .45rem;
-  color: var(--accent);
-  background: #2a3751;
+  border-radius: .65rem;
 }
 .card h3 { margin: 0; font-size: 1.1rem; }
 .card p { margin: .2rem 0 0; }
-.card small, .card a { display: inline-block; margin-top: .45rem; font-size: .875rem; }
-.card small { color: var(--muted); }
+.card a { display: inline-block; margin-top: .45rem; font-size: .875rem; }
 a { color: var(--accent); text-underline-offset: .2em; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
