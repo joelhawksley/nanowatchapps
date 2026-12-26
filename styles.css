@@ -40,7 +40,21 @@ h1 { margin: 0; font-size: clamp(2.25rem, 8vw, 5rem); line-height: 1.05; letter-
 }
 .card h2 { margin: 0; font-size: 1.1rem; }
 .card p { margin: .2rem 0 0; }
-.card a { display: inline-block; margin-top: .45rem; font-size: .875rem; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .65rem;
+  padding: .35rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #f6f8fa;
+  color: var(--text);
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover { background: #eef1f5; border-color: #c4ccd8; }
 a { color: var(--accent); text-underline-offset: .2em; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
