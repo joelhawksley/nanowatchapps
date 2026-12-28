@@ -12,7 +12,7 @@ app=$1
 shot=$2
 root=$(cd "$(dirname "$0")/.." && pwd)
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/nanowatchapps
-bezel="$cache/AW Ultra 4 - Natural + Trail Loop Sand.png"
+bezel="$cache/AW Ultra 4 - Black + Ocean Band Translucent Black.png"
 url=https://devimages-cdn.apple.com/design/resources/download/Bezel-Apple-Watch-Ultra-4-2026.dmg
 
 size=$(magick identify -format '%wx%h' "$shot")
