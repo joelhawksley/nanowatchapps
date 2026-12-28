@@ -2,7 +2,10 @@
 # Frame a raw Apple Watch Ultra (49mm, 422x514) simulator screenshot in Apple's
 # Ultra 4 product bezel and write screenshots/<App>.webp.
 #
-# Usage: bin/frame <App> <screenshot.png>
+# Usage: bin/frame <App> <screenshot.png> [bezel]
+#
+# bezel is one of Apple's Ultra 4 variants, e.g. "Black + Ocean Band Translucent
+# Black" (default) or "Natural + Trail Loop Sand".
 #
 # The bezel comes from https://developer.apple.com/design/resources/ and is
 # downloaded to a local cache rather than committed to this repository.
@@ -12,7 +15,7 @@ app=$1
 shot=$2
 root=$(cd "$(dirname "$0")/.." && pwd)
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/nanowatchapps
-bezel="$cache/AW Ultra 4 - Black + Ocean Band Translucent Black.png"
+bezel="$cache/AW Ultra 4 - ${3:-Black + Ocean Band Translucent Black}.png"
 url=https://devimages-cdn.apple.com/design/resources/download/Bezel-Apple-Watch-Ultra-4-2026.dmg
 
 size=$(magick identify -format '%wx%h' "$shot")
@@ -23,10 +26,11 @@ if [ ! -f "$bezel" ]; then
   curl -sSfL -o "$cache/bezel.dmg" "$url"
   # The disk image shows Apple's license agreement; piping `yes` accepts it.
   mount=$(yes | hdiutil attach -nobrowse -readonly "$cache/bezel.dmg" | sed -n 's|.*\(/Volumes/.*\)$|\1|p' | tail -1)
-  cp "$mount/PNG/$(basename "$bezel")" "$bezel"
+  cp "$mount"/PNG/*.png "$cache/"
   hdiutil detach "$mount" -quiet
   rm "$cache/bezel.dmg"
 fi
+[ -f "$bezel" ] || { echo "unknown bezel: $bezel" >&2; exit 1; }
 
 mkdir -p "$root/screenshots"
 magick -size 620x940 xc:none "$shot" -geometry +99+213 -composite "$bezel" -composite \
