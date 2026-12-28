@@ -1,6 +1,6 @@
 # NanoWatchApps
 
-A static directory of Joel Hawksley's Apple Watch apps. Edit `index.html` to update the catalog. Keep NanoCodes first and NanoNVR second, then the other apps alphabetically, with open-source apps (those with a GitHub link) last. Use the app's own icon from its asset catalog, resized to 160 × 160 and saved as WebP in `icons/`. Add download links only after verifying the public listing.
+A static directory of Joel Hawksley's Apple Watch apps. Edit `index.html` to update the catalog. Keep NanoCodes first and NanoNVR second, then the other apps alphabetically, with open-source apps (those with a GitHub link) last. Use the app's own icon from its asset catalog, resized to 160 × 160 and saved as WebP in `icons/`. For the screenshot, run the app repo's `bin/screenshot` to produce `docs/screenshot.png`, then run `bin/frame <App> <path-to-screenshot.png>` here to write `screenshots/<App>.webp` in Apple's Apple Watch Ultra bezel. Add download links only after verifying the public listing.
 
 GitHub Pages publishes from the root of `main`. There are no dependencies or build commands. Run `python3 -m http.server` from the repository and open `http://localhost:8000` to preview the page.
 

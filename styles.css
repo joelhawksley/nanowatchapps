@@ -34,6 +34,13 @@ h1 { display: flex; align-items: center; gap: .2em; margin: 0; font-size: clamp(
   border: 1px solid var(--border);
   border-radius: 1rem;
 }
+.shot {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 155px;
+  height: auto;
+  margin-bottom: .25rem;
+}
 .icon {
   width: 2.75rem;
   height: 2.75rem;
